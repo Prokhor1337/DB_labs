@@ -13,11 +13,6 @@ public class DeviceType {
         this.description = description;
     }
 
-    public DeviceType(String typeName, String description) {
-        this.typeName = typeName;
-        this.description = description;
-    }
-
     public int getTypeId() { return typeId; }
     public void setTypeId(int typeId) { this.typeId = typeId; }
 
@@ -26,10 +21,4 @@ public class DeviceType {
 
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
-
-    @Override
-    public String toString() {
-        return String.format("ID: %-3d | Тип: %-15s | Опис: %s",
-                typeId, typeName, (description != null ? description : "-"));
-    }
 }

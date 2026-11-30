@@ -1,6 +1,6 @@
 package ua.duikt.workshop.model;
 
-import java.time.LocalDate;
+import java.util.Date;
 
 public class Client {
     private int clientId;
@@ -8,12 +8,11 @@ public class Client {
     private String lastName;
     private String phone;
     private String email;
-    private LocalDate registrationDate;
+    private Date registrationDate;
 
     public Client() {}
 
-    public Client(int clientId, String firstName, String lastName, String phone, String email, LocalDate registrationDate) {
-        this.clientId = clientId;
+    public Client(String firstName, String lastName, String phone, String email, Date registrationDate) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.phone = phone;
@@ -21,12 +20,13 @@ public class Client {
         this.registrationDate = registrationDate;
     }
 
-    public Client(String firstName, String lastName, String phone, String email) {
+    public Client(int clientId, String firstName, String lastName, String phone, String email, Date registrationDate) {
+        this.clientId = clientId;
         this.firstName = firstName;
         this.lastName = lastName;
         this.phone = phone;
         this.email = email;
-        this.registrationDate = LocalDate.now();
+        this.registrationDate = registrationDate;
     }
 
     public int getClientId() { return clientId; }
@@ -38,18 +38,14 @@ public class Client {
     public String getLastName() { return lastName; }
     public void setLastName(String lastName) { this.lastName = lastName; }
 
+    public String getFullName() { return firstName + " " + lastName; }
+
     public String getPhone() { return phone; }
     public void setPhone(String phone) { this.phone = phone; }
 
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
 
-    public LocalDate getRegistrationDate() { return registrationDate; }
-    public void setRegistrationDate(LocalDate registrationDate) { this.registrationDate = registrationDate; }
-
-    @Override
-    public String toString() {
-        return String.format("ID: %-3d | %-20s | Тел: %-16s | Email: %-25s | Дата: %s",
-                clientId, firstName + " " + lastName, phone, (email != null ? email : "-"), registrationDate);
-    }
+    public Date getRegistrationDate() { return registrationDate; }
+    public void setRegistrationDate(Date registrationDate) { this.registrationDate = registrationDate; }
 }

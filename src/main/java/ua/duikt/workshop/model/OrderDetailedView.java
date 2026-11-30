@@ -1,31 +1,31 @@
 package ua.duikt.workshop.model;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.util.Date;
 
 public class OrderDetailedView {
     private int orderId;
-    private String clientFullName;
+    private String clientName;
     private String clientPhone;
-    private String deviceTypeName;
+    private String deviceType;
     private String deviceModel;
     private String issueDescription;
-    private String technicianFullName;
-    private LocalDateTime orderDate;
-    private LocalDateTime completionDate;
+    private String technicianName;
+    private Date orderDate;
+    private Date completionDate;
     private String status;
     private BigDecimal estimatedCost;
 
-    public OrderDetailedView(int orderId, String clientFullName, String clientPhone, String deviceTypeName,
-                             String deviceModel, String issueDescription, String technicianFullName,
-                             LocalDateTime orderDate, LocalDateTime completionDate, String status, BigDecimal estimatedCost) {
+    public OrderDetailedView() {}
+
+    public OrderDetailedView(int orderId, String clientName, String clientPhone, String deviceType, String deviceModel, String issueDescription, String technicianName, Date orderDate, Date completionDate, String status, BigDecimal estimatedCost) {
         this.orderId = orderId;
-        this.clientFullName = clientFullName;
+        this.clientName = clientName;
         this.clientPhone = clientPhone;
-        this.deviceTypeName = deviceTypeName;
+        this.deviceType = deviceType;
         this.deviceModel = deviceModel;
         this.issueDescription = issueDescription;
-        this.technicianFullName = technicianFullName;
+        this.technicianName = technicianName;
         this.orderDate = orderDate;
         this.completionDate = completionDate;
         this.status = status;
@@ -33,22 +33,35 @@ public class OrderDetailedView {
     }
 
     public int getOrderId() { return orderId; }
-    public String getClientFullName() { return clientFullName; }
-    public String getClientPhone() { return clientPhone; }
-    public String getDeviceTypeName() { return deviceTypeName; }
-    public String getDeviceModel() { return deviceModel; }
-    public String getIssueDescription() { return issueDescription; }
-    public String getTechnicianFullName() { return technicianFullName; }
-    public LocalDateTime getOrderDate() { return orderDate; }
-    public LocalDateTime getCompletionDate() { return completionDate; }
-    public String getStatus() { return status; }
-    public BigDecimal getEstimatedCost() { return estimatedCost; }
+    public void setOrderId(int orderId) { this.orderId = orderId; }
 
-    @Override
-    public String toString() {
-        return String.format(
-                "| #%-3d | %-20s | %-15s | %-10s | %-18s | %-20s | %-14s | %-8s грн |",
-                orderId, clientFullName, clientPhone, deviceTypeName, deviceModel, technicianFullName, status, estimatedCost
-        );
-    }
+    public String getClientName() { return clientName; }
+    public void setClientName(String clientName) { this.clientName = clientName; }
+
+    public String getClientPhone() { return clientPhone; }
+    public void setClientPhone(String clientPhone) { this.clientPhone = clientPhone; }
+
+    public String getDeviceType() { return deviceType; }
+    public void setDeviceType(String deviceType) { this.deviceType = deviceType; }
+
+    public String getDeviceModel() { return deviceModel; }
+    public void setDeviceModel(String deviceModel) { this.deviceModel = deviceModel; }
+
+    public String getIssueDescription() { return issueDescription; }
+    public void setIssueDescription(String issueDescription) { this.issueDescription = issueDescription; }
+
+    public String getTechnicianName() { return technicianName; }
+    public void setTechnicianName(String technicianName) { this.technicianName = technicianName; }
+
+    public Date getOrderDate() { return orderDate; }
+    public void setOrderDate(Date orderDate) { this.orderDate = orderDate; }
+
+    public Date getCompletionDate() { return completionDate; }
+    public void setCompletionDate(Date completionDate) { this.completionDate = completionDate; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+
+    public BigDecimal getEstimatedCost() { return estimatedCost; }
+    public void setEstimatedCost(BigDecimal estimatedCost) { this.estimatedCost = estimatedCost; }
 }

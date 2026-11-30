@@ -4,34 +4,38 @@ import java.math.BigDecimal;
 
 public class TechnicianStats {
     private int technicianId;
-    private String technicianFullName;
+    private String technicianName;
     private String specialization;
-    private int totalOrders;
-    private BigDecimal totalRevenue;
-    private BigDecimal averageOrderCost;
+    private long ordersCount;
+    private BigDecimal totalCost;
+    private BigDecimal avgCost;
 
-    public TechnicianStats(int technicianId, String technicianFullName, String specialization,
-                           int totalOrders, BigDecimal totalRevenue, BigDecimal averageOrderCost) {
+    public TechnicianStats() {}
+
+    public TechnicianStats(int technicianId, String technicianName, String specialization, long ordersCount, BigDecimal totalCost, BigDecimal avgCost) {
         this.technicianId = technicianId;
-        this.technicianFullName = technicianFullName;
+        this.technicianName = technicianName;
         this.specialization = specialization;
-        this.totalOrders = totalOrders;
-        this.totalRevenue = totalRevenue;
-        this.averageOrderCost = averageOrderCost;
+        this.ordersCount = ordersCount;
+        this.totalCost = totalCost;
+        this.avgCost = avgCost;
     }
 
     public int getTechnicianId() { return technicianId; }
-    public String getTechnicianFullName() { return technicianFullName; }
-    public String getSpecialization() { return specialization; }
-    public int getTotalOrders() { return totalOrders; }
-    public BigDecimal getTotalRevenue() { return totalRevenue; }
-    public BigDecimal getAverageOrderCost() { return averageOrderCost; }
+    public void setTechnicianId(int technicianId) { this.technicianId = technicianId; }
 
-    @Override
-    public String toString() {
-        return String.format(
-                "| ID: %-2d | %-20s | %-30s | Замовлень: %-2d | Сума: %-9s грн | Сер. чек: %-8s грн |",
-                technicianId, technicianFullName, specialization, totalOrders, totalRevenue, averageOrderCost
-        );
-    }
+    public String getTechnicianName() { return technicianName; }
+    public void setTechnicianName(String technicianName) { this.technicianName = technicianName; }
+
+    public String getSpecialization() { return specialization; }
+    public void setSpecialization(String specialization) { this.specialization = specialization; }
+
+    public long getOrdersCount() { return ordersCount; }
+    public void setOrdersCount(long ordersCount) { this.ordersCount = ordersCount; }
+
+    public BigDecimal getTotalCost() { return totalCost; }
+    public void setTotalCost(BigDecimal totalCost) { this.totalCost = totalCost; }
+
+    public BigDecimal getAvgCost() { return avgCost; }
+    public void setAvgCost(BigDecimal avgCost) { this.avgCost = avgCost; }
 }
