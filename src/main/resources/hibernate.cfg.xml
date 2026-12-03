@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.connection.driver_class">org.postgresql.Driver</property>
+        <property name="hibernate.connection.url">jdbc:postgresql://localhost:5432/northwind</property>
+        <property name="hibernate.connection.username">postgres</property>
+        <property name="hibernate.connection.password">postgres</property>
+        <property name="hibernate.hbm2ddl.auto">validate</property>
+        <property name="hibernate.show_sql">false</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <mapping class="ua.duikt.northwind.entity.Category"/>
+        <mapping class="ua.duikt.northwind.entity.Customer"/>
+        <mapping class="ua.duikt.northwind.entity.Employee"/>
+        <mapping class="ua.duikt.northwind.entity.Shipper"/>
+        <mapping class="ua.duikt.northwind.entity.Supplier"/>
+        <mapping class="ua.duikt.northwind.entity.Product"/>
+        <mapping class="ua.duikt.northwind.entity.Order"/>
+        <mapping class="ua.duikt.northwind.entity.OrderDetail"/>
+    </session-factory>
+</hibernate-configuration>
